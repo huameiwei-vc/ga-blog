@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+  author: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  slug: string;
+  rating?: number;
+  status: string;
+}
+
+const { title, author, description, date, tags, slug, rating, status } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+
+const statusColors: Record<string, string> = {
+  '在读': 'bg-accent-teal/10 text-accent-teal dark:bg-accent-teal/20 dark:text-accent-teal-light',
+  '已读': 'bg-accent-orange/10 text-accent-orange dark:bg-accent-orange/20 dark:text-accent-orange-light',
+  '想读': 'bg-ink-lighter/10 text-ink-light dark:bg-[#8A857D]/20 dark:text-[#8A857D]',
+};
+---
+
+<a href={`/library/${slug}`} class="card group block">
+  <div class="flex items-start gap-4">
+    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-accent-orange/10 dark:bg-accent-orange/20 flex items-center justify-center text-xl">
+      📖
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-1">
+        <span class={`text-[11px] font-medium px-2 py-0.5 rounded-full ${statusColors[status] || statusColors['想读']}`}>
+          {status}
+        </span>
+        <time class="text-xs text-ink-lighter dark:text-[#8A857D]" datetime={date.toISOString()}>
+          {formattedDate}
+        </time>
+      </div>
+      <h3 class="font-serif text-lg font-bold text-ink dark:text-[#F5F0E8] mb-1 group-hover:text-accent-teal dark:group-hover:text-accent-teal-light transition-colors">
+        {title}
+      </h3>
+      <p class="text-xs text-ink-lighter dark:text-[#8A857D] mb-1">
+        {author}
+      </p>
+      {rating && (
+        <div class="flex items-center gap-0.5 mb-1">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <svg
+              class={`w-3.5 h-3.5 ${i < rating ? 'text-accent-orange' : 'text-ink-lighter/30 dark:text-[#8A857D]/30'}`}
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+          ))}
+        </div>
+      )}
+      <p class="text-ink-light dark:text-[#B0A99F] text-sm leading-relaxed line-clamp-2">
+        {description}
+      </p>
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          {tags.map(tag => (
+            <span class="tag text-[11px]">{tag}</span>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</a>

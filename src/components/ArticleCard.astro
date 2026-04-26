@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  slug: string;
+  readingTime?: number;
+}
+
+const { title, description, date, tags, slug, readingTime } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<a href={`/articles/${slug}`} class="card group block">
+  <div class="flex flex-col h-full">
+    <div class="flex items-center gap-3 text-sm text-ink-lighter dark:text-[#8A857D] mb-3">
+      <time datetime={date.toISOString()}>{formattedDate}</time>
+      {readingTime && (
+        <span class="flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          {readingTime} 分钟
+        </span>
+      )}
+    </div>
+
+    <h3 class="font-serif text-xl font-bold text-ink dark:text-[#F5F0E8] mb-2 group-hover:text-accent-teal dark:group-hover:text-accent-teal-light transition-colors">
+      {title}
+    </h3>
+
+    <p class="text-ink-light dark:text-[#B0A99F] text-sm leading-relaxed mb-4 flex-1">
+      {description}
+    </p>
+
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-2">
+        {tags.map(tag => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )}
+  </div>
+</a>

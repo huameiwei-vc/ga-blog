@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  slug: string;
+  url?: string;
+  category: string;
+}
+
+const { title, description, tags, slug, url, category } = Astro.props;
+
+const categoryIcons: Record<string, string> = {
+  '开发工具': '🛠',
+  '设计工具': '🎨',
+  '写作工具': '✍️',
+  '效率工具': '⚡',
+  '学习资源': '📚',
+};
+---
+
+<a href={`/toolkit/${slug}`} class="card group block">
+  <div class="flex items-start gap-4">
+    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-accent-teal/10 dark:bg-accent-teal/20 flex items-center justify-center text-xl">
+      {categoryIcons[category] || '🔧'}
+    </div>
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-xs font-medium text-accent-teal dark:text-accent-teal-light">{category}</span>
+        {url && (
+          <svg class="w-3.5 h-3.5 text-ink-lighter dark:text-[#8A857D]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        )}
+      </div>
+      <h3 class="font-serif text-lg font-bold text-ink dark:text-[#F5F0E8] mb-1 group-hover:text-accent-teal dark:group-hover:text-accent-teal-light transition-colors">
+        {title}
+      </h3>
+      <p class="text-ink-light dark:text-[#B0A99F] text-sm leading-relaxed line-clamp-2">
+        {description}
+      </p>
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          {tags.map(tag => (
+            <span class="tag text-[11px]">{tag}</span>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</a>

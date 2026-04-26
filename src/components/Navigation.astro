@@ -1,0 +1,119 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/articles', label: '文章' },
+  { href: '/notes', label: '笔记' },
+  { href: '/toolkit', label: '工具箱' },
+  { href: '/library', label: '书架' },
+  { href: '/now', label: '现在' },
+  { href: '/about', label: '关于' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+---
+
+<nav class="sticky top-0 z-40 backdrop-blur-md bg-cream/80 dark:bg-surface-dark/80 border-b border-cream-dark/30 dark:border-[#333028]/30">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="text-2xl">🌱</span>
+        <span class="font-serif font-bold text-lg text-ink dark:text-[#F5F0E8] group-hover:text-accent-teal transition-colors">
+          数字花园
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            class:list={['nav-link', { active: isActive(link.href) }]}
+          >
+            {link.label}
+          </a>
+        ))}
+        <button
+          id="theme-toggle"
+          class="p-2 rounded-lg hover:bg-cream-dark/50 dark:hover:bg-[#2A2720] transition-colors"
+          aria-label="切换深色模式"
+        >
+          <svg class="w-5 h-5 text-ink-light dark:text-[#B0A99F] sun-icon hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 text-ink-light dark:text-[#B0A99F] moon-icon block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <button
+          id="theme-toggle-mobile"
+          class="p-2 rounded-lg hover:bg-cream-dark/50 dark:hover:bg-[#2A2720] transition-colors"
+          aria-label="切换深色模式"
+        >
+          <svg class="w-5 h-5 text-ink-light dark:text-[#B0A99F] hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 text-ink-light dark:text-[#B0A99F] block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+        <button
+          id="mobile-menu-btn"
+          class="p-2 rounded-lg hover:bg-cream-dark/50 dark:hover:bg-[#2A2720] transition-colors"
+          aria-label="打开菜单"
+        >
+          <svg class="w-5 h-5 text-ink-light dark:text-[#B0A99F]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-cream-dark/30 dark:border-[#333028]/30">
+    <div class="px-4 py-3 space-y-1">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          class:list={[
+            'block px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+            isActive(link.href)
+              ? 'text-accent-teal bg-accent-teal/10'
+              : 'text-ink-light dark:text-[#B0A99F] hover:bg-cream-dark/50 dark:hover:bg-[#2A2720]'
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  function initTheme() {
+    const theme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+
+  initTheme();
+
+  document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
+  document.getElementById('theme-toggle-mobile')?.addEventListener('click', toggleTheme);
+
+  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+  });
+
+  document.addEventListener('astro:after-swap', initTheme);
+</script>

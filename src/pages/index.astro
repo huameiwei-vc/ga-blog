@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import NoteCard from '../components/NoteCard.astro';
+import ToolkitCard from '../components/ToolkitCard.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = (await getCollection('articles'))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const allNotes = (await getCollection('notes'))
+  .filter(note => !note.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const allToolkit = (await getCollection('toolkit'))
+  .filter(tool => !tool.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="首页" description="一个记录思考、学习和创造的个人空间">
+  <!-- Hero Section -->
+  <section class="py-20 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-ink dark:text-[#F5F0E8] mb-6">
+        🌱 数字花园
+      </h1>
+      <p class="text-lg text-ink-light dark:text-[#B0A99F] leading-relaxed mb-8 max-w-2xl mx-auto">
+        这里是我的数字花园，一个记录思考、学习和创造的个人空间。这里的内容像花园里的植物一样，有的刚刚发芽，有的正在生长，有的已经结果。
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <a
+          href="/articles"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-accent-teal text-white rounded-lg font-medium hover:bg-accent-teal/90 transition-colors"
+        >
+          文章
+        </a>
+        <a
+          href="/toolkit"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-surface-light dark:bg-surface-dark-elevated text-ink dark:text-[#F5F0E8] rounded-lg font-medium hover:bg-surface-light/80 dark:hover:bg-surface-dark-elevated/80 transition-colors"
+        >
+          工具箱
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Articles -->
+  <section class="py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="section-heading">最新文章</h2>
+          <p class="section-description">深度思考与系统性的表达</p>
+        </div>
+        <a href="/articles" class="text-sm text-accent-teal dark:text-accent-teal-light hover:underline">
+          查看全部 →
+        </a>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 animate-stagger">
+        {allArticles.map(article => (
+          <ArticleCard
+            title={article.data.title}
+            description={article.data.description}
+            date={article.data.date}
+            tags={article.data.tags}
+            slug={article.slug}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Notes -->
+  <section class="py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="section-heading">最新笔记</h2>
+          <p class="section-description">随想随记与灵感磎片</p>
+        </div>
+        <a href="/notes" class="text-sm text-accent-teal dark:text-accent-teal-light hover:underline">
+          查看全部 →
+        </a>
+      </div>
+      <div class="grid gap-4 animate-stagger">
+        {allNotes.map(note => (
+          <NoteCard
+            title={note.data.title}
+            description={note.data.description}
+            date={note.data.date}
+            tags={note.data.tags}
+            slug={note.slug}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolkit Highlights -->
+  <section class="py-16 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="section-heading">工具箱</h2>
+          <p class="section-description">我日常使用和推荐的工具</p>
+        </div>
+        <a href="/toolkit" class="text-sm text-accent-teal dark:text-accent-teal-light hover:underline">
+          查看全部 →
+        </a>
+      </div>
+      <div class="grid gap-4 animate-stagger">
+        {allToolkit.map(tool => (
+          <ToolkitCard
+            title={tool.data.title}
+            description={tool.data.description}
+            date={tool.data.date}
+            tags={tool.data.tags}
+            slug={tool.slug}
+            url={tool.data.url}
+            category={tool.data.category}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

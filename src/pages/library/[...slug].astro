@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const books = await getCollection('library');
+  return books.map(book => ({
+    params: { slug: book.slug },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props;
+const { Content } = await book.render();
+---
+
+<BaseLayout title={`${book.data.title} - 数字花园`} description={book.data.description}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <header class="mb-12">
+      <div class="flex items-center gap-3 text-sm text-ink-lighter dark:text-[#8A857D] mb-4">
+        <a href="/library" class="hover:text-accent-teal transition-colors">← 返回书架</a>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink dark:text-[#F5F0E8] mb-4 leading-tight">
+        {book.data.title}
+      </h1>
+      {book.data.author && (
+        <p class="text-lg text-ink-light dark:text-[#B0A99F]">作者：{book.data.author}</p>
+      )}
+      {book.data.rating && (
+        <div class="text-accent-orange text-lg mt-2">
+          {'★'.repeat(book.data.rating)}{'☆'.repeat(5 - book.data.rating)}
+        </div>
+      )}
+    </header>
+    <div class="prose-garden dark:prose-invert">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

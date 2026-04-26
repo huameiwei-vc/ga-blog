@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-surface-dark text-[#E8E4DD];
+  }
+
+  ::selection {
+    @apply bg-accent-orange/20 text-ink;
+  }
+
+  .dark ::selection {
+    @apply bg-accent-orange/30 text-[#F5F0E8];
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-light rounded-xl border border-cream-dark/50 p-6
+           shadow-sm hover:shadow-md transition-all duration-300
+           hover:-translate-y-0.5;
+  }
+
+  .dark .card {
+    @apply bg-surface-dark-elevated border-[#333028]/50;
+  }
+
+  .tag {
+    @apply inline-block px-3 py-1 text-xs font-medium rounded-full
+           bg-cream-dark text-ink-light transition-colors duration-200
+           hover:bg-accent-teal/10 hover:text-accent-teal;
+  }
+
+  .dark .tag {
+    @apply bg-[#2A2720] text-[#B0A99F]
+           hover:bg-accent-teal/20 hover:text-accent-teal-light;
+  }
+
+  .nav-link {
+    @apply relative text-ink-light font-medium text-sm tracking-wide
+           transition-colors duration-200 hover:text-accent-teal;
+  }
+
+  .dark .nav-link {
+    @apply text-[#B0A99F] hover:text-accent-teal-light;
+  }
+
+  .nav-link.active {
+    @apply text-accent-teal;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 right-0 h-0.5 bg-accent-teal rounded-full;
+  }
+
+  .prose-garden {
+    @apply prose prose-lg max-w-none
+           prose-headings:font-serif prose-headings:text-ink
+           prose-a:text-accent-teal prose-a:no-underline prose-a:border-b prose-a:border-accent-teal/30
+           hover:prose-a:border-accent-teal
+           prose-code:text-accent-orange prose-code:font-mono prose-code:text-sm
+           prose-code:before:content-none prose-code:after:content-none
+           prose-code:bg-cream-dark prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+           prose-pre:bg-[#1a1b26] prose-pre:rounded-xl prose-pre:shadow-lg
+           prose-img:rounded-xl prose-img:shadow-md
+           prose-blockquote:border-accent-teal prose-blockquote:bg-accent-teal/5
+           prose-blockquote:rounded-r-lg prose-blockquote:py-1 prose-blockquote:not-italic;
+  }
+
+  .dark .prose-garden {
+    @apply prose-invert
+           prose-headings:text-[#F5F0E8]
+           prose-a:text-accent-teal-light prose-a:border-accent-teal-light/30
+           hover:prose-a:border-accent-teal-light
+           prose-code:text-accent-orange-light
+           prose-code:bg-[#2A2720]
+           prose-blockquote:bg-accent-teal/10;
+  }
+
+  .reading-progress {
+    @apply fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accent-teal to-accent-orange
+           z-50 transition-all duration-150;
+  }
+
+  .section-heading {
+    @apply font-serif text-3xl md:text-4xl font-bold text-ink mb-2;
+  }
+
+  .dark .section-heading {
+    @apply text-[#F5F0E8];
+  }
+
+  .section-description {
+    @apply text-ink-light text-lg mb-8;
+  }
+
+  .dark .section-description {
+    @apply text-[#B0A99F];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-stagger > * {
+    animation: slideUp 0.5s ease-out both;
+  }
+
+  .animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 160ms; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 240ms; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 320ms; }
+  .animate-stagger > *:nth-child(6) { animation-delay: 400ms; }
+}

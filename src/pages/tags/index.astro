@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const [articles, notes, toolkit, library] = await Promise.all([
+  getCollection('articles'),
+  getCollection('notes'),
+  getCollection('toolkit'),
+  getCollection('library'),
+]);
+
+const tagCounts = new Map<string, number>();
+
+[...articles, ...notes, ...toolkit, ...library]
+  .filter(item => !item.data.draft)
+  .forEach(item => {
+    item.data.tags.forEach(tag => {
+      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+    });
+  });
+
+const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="标签" description="按标签浏览所有内容">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <header class="mb-12">
+      <h1 class="section-heading">标签</h1>
+      <p class="section-description">按标签浏览所有内容</p>
+    </header>
+
+    <div class="flex flex-wrap gap-3">
+      {sortedTags.map(([tag, count]) => (
+        <a
+          href={`/tags/${tag}`}
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-light dark:bg-surface-dark-elevated border border-cream-dark/50 dark:border-[#333028]/50 text-ink dark:text-[#E8E4DD] hover:border-accent-teal dark:hover:border-accent-teal-light hover:text-accent-teal dark:hover:text-accent-teal-light transition-colors"
+        >
+          <span class="font-medium">{tag}</span>
+          <span class="text-xs text-ink-lighter dark:text-[#8A857D]">{count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

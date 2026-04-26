@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allArticles = await getCollection('articles');
+  const allNotes = await getCollection('notes');
+  const allToolkit = await getCollection('toolkit');
+  const allLibrary = await getCollection('library');
+
+  const allContent = [...allArticles, ...allNotes, ...allToolkit, ...allLibrary];
+  const tags = [...new Set(allContent.flatMap(item => item.data.tags || []))];
+
+  return tags.map(tag => ({
+    params: { tag },
+    props: {
+      tag,
+      articles: allArticles.filter(a => a.data.tags?.includes(tag)),
+      notes: allNotes.filter(n => n.data.tags?.includes(tag)),
+    },
+  }));
+}
+
+const { tag, articles, notes } = Astro.props;
+---
+
+<BaseLayout title={`#${tag} - 数字花园`} description={`标签「${tag}」下的所有内容`}>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <h1 class="font-serif text-3xl font-bold text-ink dark:text-[#F5F0E8] mb-2">
+      <span class="text-accent-teal">#</span>{tag}
+    </h1>
+    <p class="text-ink-lighter dark:text-[#8A857D] mb-12">共 {articles.length + notes.length} 篇内容</p>
+
+    {articles.length > 0 && (
+      <div class="mb-12">
+        <h2 class="font-serif text-xl font-semibold text-ink dark:text-[#F5F0E8] mb-6">文章</h2>
+        <div class="space-y-4">
+          {articles.map(article => (
+            <ArticleCard
+              title={article.data.title}
+              description={article.data.description}
+              date={article.data.date}
+              tags={article.data.tags}
+              slug={article.slug}
+            />
+          ))}
+        </div>
+      </div>
+    )}
+
+    {notes.length > 0 && (
+      <div>
+        <h2 class="font-serif text-xl font-semibold text-ink dark:text-[#F5F0E8] mb-6">笔记</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {notes.map(note => (
+            <NoteCard
+              title={note.data.title}
+              description={note.data.description}
+              date={note.data.date}
+              tags={note.data.tags}
+              slug={note.slug}
+            />
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map(article => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await article.render();
+
+const formattedDate = article.data.date.toLocaleDateString('zh-CN', {
+  year: 'numeric', month: 'long', day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={`${article.data.title} - 数字花园`}
+  description={article.data.description}
+  type="article"
+  publishedDate={article.data.date}
+>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+    <header class="mb-12">
+      <div class="flex items-center gap-3 text-sm text-ink-lighter dark:text-[#8A857D] mb-4">
+        <a href="/articles" class="hover:text-accent-teal transition-colors">← 返回文章</a>
+        <span>·</span>
+        <time datetime={article.data.date.toISOString()}>{formattedDate}</time>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink dark:text-[#F5F0E8] mb-4 leading-tight">
+        {article.data.title}
+      </h1>
+      <p class="text-lg text-ink-light dark:text-[#B0A99F]">{article.data.description}</p>
+      {article.data.tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-6">
+          {article.data.tags.map(tag => (
+            <a href={`/tags/${tag}`} class="tag">{tag}</a>
+          ))}
+        </div>
+      )}
+    </header>
+    <div class="prose-garden dark:prose-invert">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

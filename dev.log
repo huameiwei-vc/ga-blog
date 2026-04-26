@@ -1,0 +1,40 @@
+17:04:58 [types] Generated 1ms
+
+ astro  v4.16.19 ready in 283 ms
+
+┃ Local    http://localhost:4321/
+┃ Network  http://192.168.1.62:4321/
+           http://198.18.0.1:4321/
+
+17:04:58 watching for file changes...
+17:06:38 [200] / 22ms
+17:06:38 [200] / 3ms
+17:09:19 [200] /articles/ 4ms
+17:09:19 [200] /articles/digital-garden-philosophy 122ms
+17:09:48 [200] / 5ms
+17:09:48 [200] /articles 7ms
+17:09:48 [200] /notes 3ms
+17:09:48 [200] /toolkit 2ms
+17:09:48 [200] /library 5ms
+17:09:48 [200] /now 2ms
+17:09:48 [200] /about 2ms
+17:09:48 [200] /articles/digital-garden-philosophy 2ms
+17:09:48 [200] /articles/thinking-in-systems 43ms
+17:09:48 [200] /articles/learning-in-public 11ms
+17:09:48 [200] /notes/tools-shape-thinking 7ms
+17:09:48 [200] /notes/on-writing-daily 9ms
+17:09:49 [200] /notes/slow-reading 7ms
+17:09:49 [200] /toolkit/obsidian 8ms
+17:09:49 [200] /toolkit/cursor-editor 9ms
+17:09:49 [200] /toolkit/figma 7ms
+17:09:49 [200] /tags 2ms
+17:09:49 [200] /rss.xml 3ms
+17:09:49 [404] /sitemap-index.xml 0ms
+17:10:08 [200] /library/ 5ms
+17:10:08 [404] /nonexistent-page 0ms
+17:20:45 Configuration file updated. Restarting...
+17:20:45 [types] Generated 1ms
+17:21:30 Configuration file updated. Restarting...
+17:21:30 [types] Generated 1ms
+17:21:30 [vite] Re-optimizing dependencies because vite config has changed
+17:26:21 [200] / 13ms
