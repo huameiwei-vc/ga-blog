@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     tailwind(),
     mdx(),
-    // sitemap(), // disabled - version compat with astro 4.16
+    sitemap(),
   ],
   markdown: {
     shikiConfig: {

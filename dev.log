@@ -38,3 +38,10 @@
 17:21:30 [types] Generated 1ms
 17:21:30 [vite] Re-optimizing dependencies because vite config has changed
 17:26:21 [200] / 13ms
+17:34:19 Configuration file updated. Restarting...
+17:34:19 [types] Generated 3ms
+17:34:20 [200] / 13ms
+17:35:05 Configuration file updated. Restarting...
+17:35:05 [types] Generated 1ms
+17:35:05 [vite] Re-optimizing dependencies because lockfile has changed
+17:35:07 [200] / 13ms
